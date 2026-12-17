@@ -46,6 +46,10 @@ def validate(line: str = LINE) -> None:
         raise ValueError("entry must be a single line (no newline)")
     if not line.strip():
         raise ValueError("entry must not be only white space")
+    if line != line.strip():
+        # Revision after local run: a padded line would waste
+        # gate characters and could render oddly in judging.
+        raise ValueError("entry must not have leading/trailing space")
 
 
 def main(argv: list[str] | None = None) -> None:
